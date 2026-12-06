@@ -592,6 +592,115 @@ img.photo{border:none; border-radius:26px; box-shadow:0 30px 60px rgba(0,0,0,.45
 .btn{background:#0e3a3f}
 .btn.gold{background:linear-gradient(180deg,#ffd98a,#ffc94d); color:#4a3200}
 @media (prefers-reduced-motion:reduce){body::before{animation:none} #sandCanvas{display:none}}
+
+/* ---------- liquid glass: question frames & answer options ----------
+   Tinted, translucent glass instead of white cards: the dark stage and
+   its coloured light show through a blurred, saturated surface with a
+   bright specular rim, a soft sheen and an accent glow along the base. */
+.quiz,.game-card,.monkey-game,.order,ul.qlist li{
+  position:relative; isolation:isolate; overflow:hidden; color:#f2f8f3;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255,255,255,.20), transparent 46%),
+    radial-gradient(90% 120% at 100% 112%, color-mix(in srgb,var(--accent) 24%,transparent), transparent 55%),
+    linear-gradient(148deg, rgba(64,145,132,.30), rgba(13,52,58,.44) 48%, rgba(7,30,40,.54));
+  border:1px solid rgba(255,255,255,.30); border-radius:28px;
+  box-shadow:0 24px 50px rgba(0,0,0,.38), 0 6px 18px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.50), inset 0 -1px 0 rgba(255,255,255,.14),
+    inset 1px 0 0 rgba(255,255,255,.16), inset -1px 0 0 rgba(255,255,255,.08),
+    inset 0 0 34px rgba(255,255,255,.05);
+  backdrop-filter:blur(18px) saturate(165%) brightness(1.07);
+  -webkit-backdrop-filter:blur(18px) saturate(165%) brightness(1.07)}
+.quiz::before,.game-card::before,.monkey-game::before,.order::before,ul.qlist li::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  background:linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 28%, transparent 46%),
+    radial-gradient(62% 44% at 50% -8%, rgba(255,255,255,.28), transparent 70%);
+  mix-blend-mode:screen; opacity:.75}
+.quiz::after,.game-card::after,.monkey-game::after,.order::after,ul.qlist li::after{
+  content:""; position:absolute; left:8%; right:8%; bottom:-40%; height:56%;
+  border-radius:50%; pointer-events:none; z-index:-1;
+  background:radial-gradient(closest-side, color-mix(in srgb,var(--accent) 28%,transparent), transparent);
+  filter:blur(14px); opacity:.55}
+.monkey-game{border-radius:34px}
+ul.qlist li{border-radius:22px; padding:16px 22px}
+ul.qlist li .hl{color:#ffb25e}
+.game-card:hover{border-color:color-mix(in srgb,var(--accent) 72%,rgba(255,255,255,.4));
+  box-shadow:0 28px 56px rgba(0,0,0,.42),
+    0 0 34px color-mix(in srgb,var(--accent) 26%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.14),
+    inset 1px 0 0 rgba(255,255,255,.16), inset -1px 0 0 rgba(255,255,255,.08)}
+.game-card.done,.quiz.solved{border-color:rgba(126,226,174,.78);
+  box-shadow:0 24px 50px rgba(0,0,0,.38), 0 0 36px rgba(76,201,138,.28),
+    inset 0 1px 0 rgba(255,255,255,.50), inset 0 -1px 0 rgba(126,226,174,.30),
+    inset 1px 0 0 rgba(255,255,255,.16), inset -1px 0 0 rgba(255,255,255,.08)}
+.game-card img,.monkey-round img{border-radius:20px;
+  box-shadow:0 16px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.28)}
+.quiz p{color:#f7fbf6; text-shadow:0 1px 10px rgba(0,0,0,.30)}
+.game-answer .word{color:#fff}
+.game-answer .sent{color:#c7ded2}
+.monkey-game .big-q{color:#f7fbf6}
+.monkey-progress{color:#bcd8cc}
+.monkey-dots span{background:rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.45)}
+.monkey-answer{color:#8fe3a8}
+.order .built{color:#f2f8f3; border-bottom-color:rgba(255,255,255,.35)}
+.order .built.done{color:#8fe3a8; border-color:rgba(126,226,174,.8)}
+.order .reset{color:#bcd8cc}
+.feedback.good{color:#7ee2ae} .feedback.bad{color:#ffa3a3}
+
+/* answer options: smaller glass pills floating on the frame */
+.opt,.mword{position:relative; color:#f4fbf7;
+  background:radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.30), transparent 52%),
+    linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.06) 55%,
+      color-mix(in srgb,var(--accent) 14%,transparent));
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:0 10px 22px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 16px rgba(255,255,255,.06);
+  backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.opt:hover,.mword:hover:not(.done){
+  border-color:color-mix(in srgb,var(--accent) 70%,rgba(255,255,255,.5));
+  background:radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.38), transparent 52%),
+    linear-gradient(160deg, rgba(255,255,255,.24), rgba(255,255,255,.09) 55%,
+      color-mix(in srgb,var(--accent) 22%,transparent));
+  box-shadow:0 14px 28px rgba(0,0,0,.28),
+    0 0 24px color-mix(in srgb,var(--accent) 30%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.65), inset 0 -8px 16px rgba(255,255,255,.08)}
+.opt.right,.mword.done{color:#f0fff5; border-color:rgba(167,243,196,.88);
+  background:radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.34), transparent 52%),
+    linear-gradient(160deg, rgba(74,222,150,.50), rgba(22,140,86,.44));
+  box-shadow:0 12px 26px rgba(0,0,0,.26), 0 0 28px rgba(76,201,138,.42),
+    inset 0 1px 0 rgba(255,255,255,.60), inset 0 -8px 16px rgba(255,255,255,.08)}
+.opt.wrong{color:#fff1f1; border-color:rgba(255,180,180,.88);
+  background:radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.30), transparent 52%),
+    linear-gradient(160deg, rgba(255,122,122,.46), rgba(190,45,45,.42));
+  box-shadow:0 12px 26px rgba(0,0,0,.26), 0 0 24px rgba(255,107,107,.36),
+    inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 16px rgba(255,255,255,.07)}
+.mword.sel{color:#fff7ed; border-color:rgba(255,197,160,.9);
+  background:radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.32), transparent 52%),
+    linear-gradient(160deg, rgba(255,153,102,.50), rgba(217,95,43,.44));
+  box-shadow:0 12px 26px rgba(0,0,0,.26), 0 0 26px rgba(255,122,89,.40),
+    inset 0 1px 0 rgba(255,255,255,.58), inset 0 -8px 16px rgba(255,255,255,.08)}
+
+/* revealed answers get the same glass, in sky tones */
+.answer{
+  background:radial-gradient(120% 120% at 12% 0%, rgba(255,255,255,.18), transparent 48%),
+    linear-gradient(150deg, rgba(56,182,217,.26), rgba(10,58,74,.42));
+  border:1px solid rgba(147,222,248,.42); border-radius:20px;
+  box-shadow:0 16px 34px rgba(0,0,0,.30),
+    inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%)}
+
+@media (prefers-reduced-transparency:reduce){
+  .quiz,.game-card,.monkey-game,.order,ul.qlist li,.answer{
+    background:linear-gradient(160deg,#123f42,#0a2a33);
+    backdrop-filter:none; -webkit-backdrop-filter:none}
+  .opt,.mword{background:#17494c; backdrop-filter:none; -webkit-backdrop-filter:none}
+  .opt.right,.mword.done{background:#177a4c}
+  .opt.wrong{background:#8f3434}
+  .mword.sel{background:#9a4a26}
+}
 </style>
 </head>
 <body>
@@ -1331,6 +1440,36 @@ function burstAt(el, n){
   var r = el.getBoundingClientRect();
   burst(r.left + r.width / 2, r.top + r.height / 2, n);
 }
+
+/* ---- correct-answer sound: a short, soft bell arpeggio (E5-G5-C6),
+   synthesised with WebAudio so no audio file is needed. The context is
+   created/resumed inside the tap that earned it, as browsers require. ---- */
+var audioCtx = null;
+function playCorrectSound(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var t0 = audioCtx.currentTime + 0.01;
+    var filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = 5200;
+    filter.connect(audioCtx.destination);
+    var notes = [{f:659.25, t:0}, {f:783.99, t:0.075}, {f:1046.50, t:0.15}];
+    notes.forEach(function(n){
+      var start = t0 + n.t;
+      [[n.f, 0.22, 0.42], [n.f * 2, 0.05, 0.25]].forEach(function(part){
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = part[0];
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(part[1], start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + part[2]);
+        osc.connect(gain); gain.connect(filter);
+        osc.start(start); osc.stop(start + part[2] + 0.03);
+      });
+    });
+  } catch (e) { /* sound is a garnish: never break the lesson for it */ }
+}
 (function(){
   if (REDUCED) return;
   var decor = document.createElement('div'); decor.id = 'bgDecor'; decor.setAttribute('aria-hidden','true');
@@ -1367,7 +1506,7 @@ document.querySelectorAll('.grid2,.grid4,.qlist,.map-list,.mm-row').forEach(func
     b.onclick=function(){
       if(b.classList.contains('done')) return;
       if(a.name===target.name){
-        b.classList.add('done'); found++; burstAt(b, 16); left=left.filter(function(x){return x.name!==a.name;});
+        b.classList.add('done'); found++; playCorrectSound(); burstAt(b, 16); left=left.filter(function(x){return x.name!==a.name;});
         score.textContent='⭐ '+found+' / 8';
         if(left.length){ target=left[0]; prompt.textContent=target.name; }
         else { prompt.textContent='— you found them all! 🎉'; burst(window.innerWidth/2, window.innerHeight/3, 110); }
@@ -1396,7 +1535,7 @@ document.querySelectorAll('.grid2,.grid4,.qlist,.map-list,.mm-row').forEach(func
     b.onclick=function(){
       if(b.classList.contains('done')||!sel) return;
       if(sel===a.name){
-        b.classList.add('done'); done++; burstAt(b, done===8 ? 110 : 16);
+        b.classList.add('done'); done++; playCorrectSound(); burstAt(b, done===8 ? 110 : 16);
         words.querySelectorAll('.mword').forEach(function(w){
           if(w.textContent===a.name){ w.classList.add('done'); w.classList.remove('sel'); }});
         sel=null;
@@ -1422,9 +1561,10 @@ document.querySelectorAll('[data-quiz]').forEach(function(q){
   var fb=q.querySelector('.feedback');
   q.querySelectorAll('.opt').forEach(function(o){
     o.addEventListener('click',function(){
-      if(q.classList.contains('done')) return;
+      if(q.classList.contains('done') || q.classList.contains('solved')) return;
       if(o.hasAttribute('data-correct')){
-        o.classList.add('right'); burstAt(o, 30); fb.textContent='🎉 Correct! Well done!'; fb.className='feedback good';
+        q.classList.add('solved');
+        o.classList.add('right'); playCorrectSound(); burstAt(o, 30); fb.textContent='🎉 Correct! Well done!'; fb.className='feedback good';
         var ans=q.querySelector('.game-answer');
         if(ans){ q.classList.add('done'); ans.classList.add('show'); }
       } else {
@@ -1440,7 +1580,7 @@ document.querySelectorAll('[data-order]').forEach(function(box){
     c.addEventListener('click',function(){
       c.disabled=true; picked.push(c.textContent); built.textContent=picked.join(' ');
       built.classList.remove('pop'); void built.offsetWidth; built.classList.add('pop');
-      if(picked.join(' ')===answer){ built.classList.add('done'); built.textContent=answer+' 🎉'; burstAt(box, 55); }
+      if(picked.join(' ')===answer){ built.classList.add('done'); built.textContent=answer+' 🎉'; playCorrectSound(); burstAt(box, 55); }
     });
   });
   box.querySelector('.reset').addEventListener('click',function(){
@@ -1524,6 +1664,7 @@ document.querySelectorAll('[data-order]').forEach(function(box){
     }
     locked = true;
     btn.classList.add('right');
+    playCorrectSound();
     opts.querySelectorAll('.opt').forEach(function(o){
       if (o !== btn) o.classList.add('dim');
     });
