@@ -811,6 +811,42 @@ body::before{
 .game-card img{height:clamp(165px,29vh,252px)}
 .mpic img{height:auto; aspect-ratio:4/3; padding:4px}
 .flip:hover img{transform:none}
+
+/* ---------- text analysis: the story builds word by word on a white board.
+   Function words stay as words; content words become small drawn shapes.
+   The board starts blank — every click adds exactly one word or shape. */
+.story-slide .inner{gap:14px; justify-content:flex-start}
+.story-head{display:flex; align-items:center; justify-content:space-between; gap:14px}
+.story-count{font-weight:900; font-size:14px; color:var(--muted); letter-spacing:.06em;
+  background:rgba(255,255,255,.65); border:2px solid var(--line); border-radius:999px; padding:5px 14px}
+.story-board{position:relative; flex:1; background:#fff; border:3px solid var(--line);
+  border-radius:26px; padding:clamp(16px,3.4vh,30px) clamp(16px,3.6vw,38px) 52px;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none;
+  box-shadow:inset 0 0 0 6px rgba(232,220,196,.35)}
+.story-line{display:flex; flex-wrap:wrap; align-items:center; column-gap:.34em; row-gap:4px;
+  min-height:clamp(34px,5.6vh,48px); margin-bottom:clamp(2px,1vh,9px);
+  font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(20px,3.5vh,31px);
+  font-weight:600; line-height:1.12; color:var(--ink)}
+.story-line:empty{margin-bottom:0}
+.tok{display:none; align-items:center}
+.tok.on{display:inline-flex; animation:tokPop .55s var(--ease-spring) backwards}
+@keyframes tokPop{0%{opacity:0; transform:scale(.4) translateY(10px); filter:blur(5px)}
+  60%{opacity:1; filter:blur(0)} 100%{opacity:1; transform:none}}
+.tok .punct{margin-left:.06em}
+.tok.say{color:#c85a17}
+.tok svg{width:clamp(30px,5vh,44px); height:clamp(30px,5vh,44px); flex:none; display:block}
+.story-hint{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-weight:900; font-size:clamp(17px,2.6vh,22px); color:#b9c6bd; letter-spacing:.04em;
+  transition:opacity .4s}
+.story-board.started .story-hint{opacity:0}
+.story-tools{position:absolute; right:14px; bottom:12px; display:flex; gap:8px; align-items:center}
+.story-done{display:none; font-weight:900; color:var(--green); font-size:15px;
+  background:#dff5e6; border:2px solid #b7e4c7; border-radius:999px; padding:5px 14px}
+.story-board.finished .story-done{display:block; animation:tokPop .55s var(--ease-spring)}
+.story-reset{width:40px; height:40px; min-height:40px; border-radius:50%; border:2px solid var(--line);
+  background:#fff; color:var(--muted); font-size:19px; line-height:1; display:grid; place-items:center}
+.story-reset:hover{border-color:var(--gold); color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.tok.on,.story-board.finished .story-done{animation:none}}
 </style>
 </head>
 <body>
@@ -1400,48 +1436,30 @@ body::before{
  </div>
 </section>
 
-<!-- 38 MIND MAP PART 1 — pictures only -->
-<section class="slide" data-section="Reading" data-note="Picture mind map, part 1: no words. Children retell the story from the pictures. Start: One day... Point at each picture and let the children retell: lion sleeping, mouse runs over his nose, lion wakes up angry, mouse scared — I'm sorry, don't eat me, I can help you. Lion laughs, mouse runs away.">
+<!-- 38 TEXT ANALYSIS PART 1 — blank white board; each click adds one word/shape of the exact story -->
+<section class="slide story-slide" data-section="Reading" data-note="Text analysis, part 1: the board starts blank and white. Click anywhere on the board and the story appears one word or one small drawing at a time, in the exact order of the book: One day, a lion is sleeping... Read each word together as it appears and let the children say the word for each drawing. Arrow keys work too: right for the next word, left to take one back. The round arrow at the bottom of the board starts again.">
  <div class="inner">
-  <span class="chip" style="background:#e8a13a;color:#fff">Reading</span>
-  <h2 class="title">Tell the story 🗣️</h2>
-  <div class="mindmap" aria-label="Picture story sequence, part one">
-   <div class="mm-row">
-    <div class="mm-tile">☀️</div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>💤</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🐭<small>👃</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>😡</small></div>
-   </div>
-   <div class="mm-break"></div>
-   <div class="mm-row">
-    <div class="mm-tile">🐭<small>😱</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🙏</div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>😂</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🐭<small>🏃</small></div>
-   </div>
+  <div class="story-head">
+   <span class="chip" style="background:#e8a13a;color:#fff">Reading · Text Analysis</span>
+   <span class="story-count" data-story-count></span>
+  </div>
+  <div class="story-board" data-story="1" role="button" tabindex="0" aria-label="Story board. Click to show the next word.">
+   <div class="story-hint">Tap the board 👆</div>
+   <div class="story-tools"><span class="story-done">✓</span><button class="story-reset" type="button" aria-label="Start the story again" title="Start again">↺</button></div>
   </div>
  </div>
 </section>
 
-<!-- 39 MIND MAP PART 2 — pictures only -->
-<section class="slide" data-section="Reading" data-note="Picture mind map, part 2: children retell the story from the pictures — one year later, lion walking in the jungle, net falls over him, lion roars, mouse hears and runs to help, chews the net, big hole, lion is free. Thank you — little but kind!">
+<!-- 39 TEXT ANALYSIS PART 2 — blank white board; each click adds one word/shape of the exact story -->
+<section class="slide story-slide" data-section="Reading" data-note="Text analysis, part 2: the board starts blank and white again. Click anywhere on the board and the rest of the story appears one word or one small drawing at a time, in the exact order of the book: One evening, a net falls over the lion... Finish together: You are little, but you are kind.">
  <div class="inner">
-  <span class="chip" style="background:#e8a13a;color:#fff">Reading</span>
-  <h2 class="title">Tell the story 🗣️</h2>
-  <div class="mindmap" aria-label="Picture story sequence, part two">
-   <div class="mm-row">
-    <div class="mm-tile">📅<small>➡️</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>🌴</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🕸️<small>🦁</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>📢</small></div>
-   </div>
-   <div class="mm-break"></div>
-   <div class="mm-row">
-    <div class="mm-tile">🐭<small>👂</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🐭<small>🦷🕸️</small></div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🕳️</div><span class="mm-arrow">→</span>
-    <div class="mm-tile">🦁<small>🕊️❤️</small></div>
-   </div>
+  <div class="story-head">
+   <span class="chip" style="background:#e8a13a;color:#fff">Reading · Text Analysis</span>
+   <span class="story-count" data-story-count></span>
+  </div>
+  <div class="story-board" data-story="2" role="button" tabindex="0" aria-label="Story board. Click to show the next word.">
+   <div class="story-hint">Tap the board 👆</div>
+   <div class="story-tools"><span class="story-done">✓ The end</span><button class="story-reset" type="button" aria-label="Start the story again" title="Start again">↺</button></div>
   </div>
  </div>
 </section>
@@ -2505,6 +2523,148 @@ document.querySelectorAll('[data-order]').forEach(function(box){
     document.fonts.ready.then(function(){ if (currentHeading) form(currentHeading); });
 })();
 
+/* ---- text analysis: exact story, one word or small drawing per click ----
+   The board starts blank. Function words stay as words; content words are
+   small drawn shapes (not emoji), so children say the word themselves.
+   Token notation: [word] or [word:icon] becomes a drawing of that word. */
+(function(){
+  var ICONS = {
+    lion:['#d9822b','<circle cx="24" cy="24" r="18" fill="#f7b955"/><circle cx="24" cy="25" r="11.5" fill="#ffe6bd" stroke="none"/><circle cx="20" cy="23" r="1.7" fill="#173b34" stroke="none"/><circle cx="28" cy="23" r="1.7" fill="#173b34" stroke="none"/><path d="M21 28h6l-3 3.5z" fill="#c85a17" stroke="none"/><path d="M24 31.5v1.8M24 33.3c-1.8 1.9-4.8 1.5-5.8-.4M24 33.3c1.8 1.9 4.8 1.5 5.8-.4" stroke="#173b34" stroke-width="2"/>'],
+    mouse:['#7d8b91','<path d="M12 36c-5 2-9-2-7-7" fill="none"/><ellipse cx="26" cy="30" rx="15" ry="10" fill="#cfd8dc"/><circle cx="18" cy="19" r="7" fill="#cfd8dc"/><circle cx="18" cy="19" r="3.4" fill="#f4a9bc" stroke="none"/><circle cx="34" cy="28" r="1.8" fill="#173b34" stroke="none"/><circle cx="41" cy="32" r="2.1" fill="#ef6f9c" stroke="none"/><path d="M38 34l7 2M38 31l7-1" stroke-width="1.8"/><path d="M20 40v3M31 40v3"/>'],
+    sleep:['#e8a13a','<path d="M31 5a18 18 0 1 0 12 27A20 20 0 0 1 31 5z" fill="#f7c948"/><path d="M33 8h8l-8 8h8" stroke="#5b8def" stroke-width="3"/><path d="M36 21h6l-6 6h6" stroke="#5b8def" stroke-width="2.6"/>'],
+    run:['#2e9e6b','<circle cx="31" cy="9" r="5" fill="#ffd9b3"/><path d="M29 15l-6 11M27 19l8 4 4-4M27 19l-8 5M23 26l8 6-1 9M23 26l-8 5-6-2" fill="none"/><path d="M4 16h7M2 24h8M5 32h6" stroke="#9fd8bb" stroke-width="3"/>'],
+    over:['#3aa7c9','<path d="M7 33c5-17 27-17 33-1" fill="none"/><path d="M33 24l7 7-10 2" fill="none"/><path d="M5 42h38" stroke-dasharray="1 6" stroke-linecap="round"/>'],
+    nose:['#e08a5a','<path d="M25 5c1 9 5 15 8 20 2.4 4-.6 8-6 8h-7c-4 0-6-3-4-6" fill="#ffd9b3"/><circle cx="24" cy="29" r="1.8" fill="#b96a3b" stroke="none"/><path d="M17 37c4 3 11 3 15 0" fill="none" stroke-width="2.4"/>'],
+    wake:['#e8a13a','<path d="M5 27c6-10 13-14 19-14s13 4 19 14c-6 9-13 13-19 13S11 36 5 27z" fill="#fff"/><circle cx="24" cy="26.5" r="6.5" fill="#3aa7c9"/><circle cx="24" cy="26.5" r="2.6" fill="#173b34" stroke="none"/><path d="M12 8l3 4M24 4v6M36 8l-3 4" stroke-width="3"/>'],
+    up:['#2e9e6b','<path d="M24 43V13M11 25l13-14 13 14" fill="none" stroke-width="5"/>'],
+    angry:['#e05252','<circle cx="24" cy="24" r="18" fill="#ffd9c2"/><path d="M13 18l8 4M35 18l-8 4" stroke="#173b34" stroke-width="3.4"/><circle cx="18" cy="26" r="2" fill="#173b34" stroke="none"/><circle cx="30" cy="26" r="2" fill="#173b34" stroke="none"/><path d="M17 37c4-4 10-4 14 0" fill="none" stroke="#173b34" stroke-width="3"/>'],
+    scared:['#7a6fd0','<circle cx="24" cy="25" r="17" fill="#eef0ff"/><path d="M13 16c3-3 7-3 9 0M26 16c2-3 6-3 9 0" fill="none" stroke="#173b34" stroke-width="2.8"/><circle cx="18" cy="24" r="3.6" fill="#fff" stroke="#173b34" stroke-width="2.2"/><circle cx="30" cy="24" r="3.6" fill="#fff" stroke="#173b34" stroke-width="2.2"/><circle cx="18" cy="24" r="1.4" fill="#173b34" stroke="none"/><circle cx="30" cy="24" r="1.4" fill="#173b34" stroke="none"/><ellipse cx="24" cy="35" rx="3.4" ry="4.4" fill="#173b34" stroke="none"/><path d="M41 8c2.6 3.6 2.6 6.4 0 8-2.6-1.6-2.6-4.4 0-8z" fill="#7ec8e3" stroke="none"/>'],
+    sorry:['#ef6f9c','<path d="M24 42c-7-6-13-12-13-20 0-5 4-8 7-6 3 1.6 4 6 6 10 2-4 3-8.4 6-10 3-2 7 1 7 6 0 8-6 14-13 20z" fill="#ffd3e2"/><path d="M17 12c-1-4 1-7 4-8M31 12c1-4-1-7-4-8" fill="none" stroke-width="2.6"/>'],
+    says:['#3aa7c9','<path d="M8 9h32v22H24l-9 9v-9H8z" fill="#e3f4fb"/><circle cx="17" cy="20" r="2.2" fill="#17708f" stroke="none"/><circle cx="24" cy="20" r="2.2" fill="#17708f" stroke="none"/><circle cx="31" cy="20" r="2.2" fill="#17708f" stroke="none"/>'],
+    eat:['#e05252','<path d="M24 15c-3-4-10-4-13 2-3.4 6.8 1 19 7 23 2.4 1.6 4 1 6 1s3.6.6 6-1c6-4 10.4-16.2 7-23-3-6-10-6-13-2z" fill="#f28b82"/><path d="M24 14c0-5 3-8 8-9 0 5-3 8-8 9z" fill="#7bc47f"/><circle cx="37" cy="25" r="6" fill="#fff" stroke="none"/>'],
+    help:['#2e9e6b','<path d="M24 22c-4-5-12-3-12 3 0 5 6 9 12 13 6-4 12-8 12-13 0-6-8-8-12-3z" fill="#bfe8cf"/><path d="M7 34c6 6 12 9 17 9s11-3 17-9" fill="none" stroke-width="4"/>'],
+    laugh:['#e8a13a','<circle cx="24" cy="24" r="18" fill="#ffe29a"/><path d="M13 21c2.4-3 6-3 8 0M27 21c2.4-3 6-3 8 0" fill="none" stroke="#173b34" stroke-width="3"/><path d="M15 29c2 7 6 10 9 10s7-3 9-10z" fill="#8a4b2a" stroke="#173b34" stroke-width="2.4"/><path d="M19 36c3 2 7 2 10 0" stroke="#ef6f9c" stroke-width="3" fill="none"/>'],
+    little:['#3aa7c9','<circle cx="24" cy="24" r="5" fill="#3aa7c9" stroke="none"/><path d="M8 8l7 7M15 8v7H8M40 8l-7 7M33 8v7h7M8 40l7-7M15 40v-7H8M40 40l-7-7M33 40v-7h7" fill="none" stroke-width="3"/>'],
+    now:['#c85a17','<circle cx="24" cy="24" r="18" fill="#fff3d6"/><path d="M24 14v11l8 5" fill="none" stroke="#173b34" stroke-width="3.6"/><circle cx="24" cy="24" r="2" fill="#173b34" stroke="none"/>'],
+    away:['#2e9e6b','<path d="M6 24h30M27 13l12 11-12 11" fill="none" stroke-width="5"/><path d="M4 13h9M2 35h9" stroke="#9fd8bb" stroke-width="3.4"/>'],
+    evening:['#ef7d3c','<path d="M13 34a11 11 0 0 1 22 0z" fill="#f7b955"/><path d="M24 12v-6M11 18l-4-4M37 18l4-4M5 34h38M10 42h28" fill="none" stroke-width="3.4"/>'],
+    net:['#7d8b91','<rect x="8" y="8" width="32" height="32" rx="7" fill="#eef4f5"/><path d="M18.7 8v32M29.3 8v32M8 18.7h32M8 29.3h32" stroke-width="2.2" fill="none"/>'],
+    falls:['#3aa7c9','<path d="M24 5v30M11 24l13 14 13-14" fill="none" stroke-width="5"/><path d="M9 43h30" stroke-dasharray="1 6" stroke-linecap="round"/>'],
+    opens:['#c85a17','<path d="M20 24H7M14 15l-8 9 8 9M28 24h13M34 15l8 9-8 9" fill="none" stroke-width="4.4"/>'],
+    mouth:['#e05252','<path d="M6 24c6-9 12-11 18-5 6-6 12-4 18 5-6 10-12 14-18 14S12 34 6 24z" fill="#f4a9bc"/><path d="M8 24h32" stroke="#b83a5e" stroke-width="2.6"/>'],
+    roar:['#d9822b','<path d="M5 24c4-7 9-8 13-4-4 4-9 9-13 4z" fill="#f4a9bc"/><path d="M24 15c4 5 4 13 0 18M31 10c7 8 7 20 0 28M38 5c10 11 10 27 0 38" fill="none" stroke-width="3.6"/>'],
+    hear:['#7a6fd0','<path d="M31 7c8 3 12 10 10 18-1.6 6.6-7 9-10 14-2.4 4-9 4-11-1-1.6-4 1-7 4-9" fill="#e6e2ff"/><path d="M29 16c4 2 5 6 3 10" fill="none" stroke-width="2.8"/><path d="M8 17c-3 5-3 9 0 14" fill="none" stroke="#b7aef0" stroke-width="3.2"/>'],
+    move:['#3aa7c9','<path d="M24 6v36M6 24h36M16 13l8-8 8 8M16 35l8 8 8-8M13 16l-8 8 8 8M35 16l8 8-8 8" fill="none" stroke-width="3.6"/>'],
+    chew:['#e08a5a','<path d="M9 13h30v9c0 3-5 3-6 0-.8-2.4-5-2.4-6 0-.8 2.4-5 2.4-6 0-.8-2.4-5-2.4-6 0-1 3-6 3-6 0z" fill="#fff"/><path d="M12 39h24v-7c0-3-4.6-3-5.6 0-.8 2.2-4.6 2.2-5.4 0-.8-2.2-4.6-2.2-5.4 0-1 3-7.6 3-7.6 0z" fill="#fff"/>'],
+    make:['#c85a17','<path d="M28 6l14 14-6 6L22 12z" fill="#f7c948"/><path d="M24 20L8 36l6 6 16-16" fill="#e8b07d"/><path d="M10 8l1.6 4L16 14l-4.4 2L10 20l-1.6-4L4 14l4.4-2z" fill="#ffe29a" stroke="none"/>'],
+    big:['#ef7d3c','<circle cx="24" cy="24" r="11" fill="#ffd9a8"/><path d="M13 13L6 6M6 13V6h7M35 13l7-7M42 13V6h-7M13 35l-7 7M6 35v7h7M35 35l7 7M42 35v7h-7" fill="none" stroke-width="3.2"/>'],
+    hole:['#5b7268','<ellipse cx="24" cy="26" rx="15" ry="11" fill="#26332f"/><ellipse cx="24" cy="26" rx="19" ry="15" fill="none" stroke-dasharray="4 5" stroke-width="2.6"/>'],
+    free:['#3aa7c9','<path d="M8 34c8 2 15-1 19-8l9-3-4 7c1 7-4 13-12 14-5 .8-9-2-12-10z" fill="#bfe6f5"/><path d="M18 30c-2-8 2-15 10-19-1 8-4 14-10 19z" fill="#7ec8e3"/><circle cx="30" cy="27" r="1.8" fill="#173b34" stroke="none"/><path d="M4 18h8M2 26h7" stroke="#a8d8ea" stroke-width="3"/>'],
+    thank:['#ef6f9c','<path d="M24 40C13 31 8 25 8 18.5 8 12.6 12 9 16.5 9c3.2 0 6 1.8 7.5 4.4C25.5 10.8 28.3 9 31.5 9 36 9 40 12.6 40 18.5 40 25 35 31 24 40z" fill="#ffc2d6"/><path d="M8 6l1.4 3.4L13 11l-3.6 1.6L8 16l-1.4-3.4L3 11l3.6-1.6zM40 4l1.2 3L44 8.2l-2.8 1.2L40 12.4l-1.2-3L36 8.2l2.8-1.2z" fill="#f7c948" stroke="none"/>'],
+    kind:['#e05252','<circle cx="24" cy="24" r="19" fill="#ffe9ec"/><path d="M24 36c-8-6.4-11.5-10.6-11.5-15.4 0-4.2 2.9-6.8 6.1-6.8 2.3 0 4.3 1.3 5.4 3.2 1.1-1.9 3.1-3.2 5.4-3.2 3.2 0 6.1 2.6 6.1 6.8C35.5 25.4 32 29.6 24 36z" fill="#f28b9b"/><circle cx="20" cy="23" r="1.5" fill="#7a2436" stroke="none"/><circle cx="28" cy="23" r="1.5" fill="#7a2436" stroke="none"/><path d="M20.5 27.5c2.2 1.8 4.8 1.8 7 0" fill="none" stroke="#7a2436" stroke-width="2.2"/>']
+  };
+  var STORY = {
+    '1':[
+      'One day, a [lion] is [sleeping:sleep].',
+      'A [mouse] [runs:run] [over] the [lion]\u2019s [nose] and the [lion] [wakes:wake] [up].',
+      'The [lion] is [angry].',
+      'The [mouse] is [scared].',
+      '\u201CI\u2019m very [sorry],\u201D [says] the [mouse].',
+      '\u201CDon\u2019t [eat] me! I can [help] you one day.\u201D',
+      'The [lion] [laughs:laugh].',
+      '\u201CYou are [little]! How can you [help] me?\u201D',
+      'But the [lion] is not [angry] [now].',
+      'The [mouse] [runs:run] [away].'
+    ],
+    '2':[
+      'One [evening], a [net] [falls] [over] the [lion].',
+      'The [lion] [opens] its [mouth] and [roars:roar].',
+      'The [mouse] [hears:hear] the [lion] and it [runs:run] to [help].',
+      '\u201CDon\u2019t [move],\u201D [says] the [mouse].',
+      '\u201CI can [help] you.\u201D',
+      'The [mouse] [chews:chew] the [net] and [makes:make] a [big] [hole].',
+      'The [lion] is [free].',
+      '\u201C[Thank:thank] you,\u201D [says] the [lion].',
+      '\u201CYou are [little], but you are [kind].\u201D'
+    ]
+  };
+  function iconSvg(name){
+    var ic = ICONS[name];
+    return '<svg viewBox="0 0 48 48" fill="none" stroke="' + ic[0] + '" stroke-width="3" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[1] + '</svg>';
+  }
+  document.querySelectorAll('[data-story]').forEach(function(board){
+    var slide = board.closest('.slide');
+    var count = slide.querySelector('[data-story-count]');
+    var tokens = [], idx = 0;
+    STORY[board.getAttribute('data-story')].forEach(function(sentence){
+      var line = document.createElement('div');
+      line.className = 'story-line';
+      var saying = false;
+      sentence.split(' ').forEach(function(raw){
+        var m = raw.match(/^(\u201C?)\[([^\]:]+)(?::([a-z]+))?\](.*)$/);
+        var tok = document.createElement('span');
+        tok.className = 'tok';
+        if (raw.indexOf('\u201C') >= 0) saying = true;
+        if (saying) tok.classList.add('say');
+        if (m){
+          var word = m[2], icon = m[3] || word.toLowerCase();
+          tok.setAttribute('role','img');
+          tok.setAttribute('aria-label', word);
+          tok.title = word;
+          tok.innerHTML = (m[1] ? '<span>' + m[1] + '</span>' : '') + iconSvg(icon) +
+            (m[4] ? '<span class="punct">' + m[4] + '</span>' : '');
+        } else {
+          tok.textContent = raw;
+        }
+        if (raw.indexOf('\u201D') >= 0) saying = false;
+        line.appendChild(tok);
+        tokens.push(tok);
+      });
+      board.insertBefore(line, board.querySelector('.story-tools'));
+    });
+    function paint(){
+      count.textContent = idx + ' / ' + tokens.length;
+      board.classList.toggle('started', idx > 0);
+      board.classList.toggle('finished', idx === tokens.length);
+    }
+    function advance(){
+      if (idx >= tokens.length) return false;
+      var tok = tokens[idx++];
+      tok.classList.add('on');
+      paint();
+      if (tok.scrollIntoView) tok.scrollIntoView({block:'nearest', behavior: REDUCED ? 'auto' : 'smooth'});
+      return true;
+    }
+    function back(){
+      if (idx <= 0) return false;
+      tokens[--idx].classList.remove('on');
+      paint();
+      return true;
+    }
+    board.__storyStep = function(dir){ return dir > 0 ? advance() : back(); };
+    board.addEventListener('click', function(){
+      if (window.__swipedAt && Date.now() - window.__swipedAt < 450) return;
+      advance();
+    });
+    board.querySelector('.story-reset').addEventListener('click', function(e){
+      e.stopPropagation();
+      idx = 0;
+      tokens.forEach(function(t){ t.classList.remove('on'); });
+      paint();
+      slide.scrollTop = 0;
+      this.blur();
+    });
+    paint();
+  });
+  /* arrow keys / space build the story first; only when the board is
+     finished (or empty, going back) do they change the slide */
+  window.__storyStep = function(dir){
+    var active = document.querySelector('.slide.active [data-story]');
+    return !!(active && active.__storyStep(dir));
+  };
+})();
+
 /* ---- deck navigation ---- */
 var slides=Array.prototype.slice.call(document.querySelectorAll('.slide')), cur=0;
 var counter=document.getElementById('counter'), progress=document.getElementById('progress'),
@@ -2543,8 +2703,8 @@ prev.onclick=function(){go(cur-1);};
 contentsBtn.onclick=function(){go(2);};
 next.onclick=function(){go(cur+1);};
 document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
-  if(e.key==='ArrowLeft'||e.key==='PageUp'){ go(cur-1); }
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); if(window.__storyStep && window.__storyStep(1)) return; go(cur+1); }
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){ if(window.__storyStep && window.__storyStep(-1)) return; go(cur-1); }
   if(e.key==='Home'){ go(0); }
   if(e.key==='End'){ go(slides.length-1); }
   if(e.key==='Escape'){ document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('open');}); }
@@ -2554,6 +2714,7 @@ document.getElementById('frame').addEventListener('touchstart',function(e){ tx=e
 document.getElementById('frame').addEventListener('touchend',function(e){
   if(tx===null||e.target.closest('button')) return;
   var dx=e.changedTouches[0].clientX-tx;
+  if(dx<-60||dx>60) window.__swipedAt=Date.now();
   if(dx<-60) go(cur+1); if(dx>60) go(cur-1);
   tx=null;
 },{passive:true});
