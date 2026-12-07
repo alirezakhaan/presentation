@@ -834,6 +834,7 @@ body::before{
   60%{opacity:1; filter:blur(0)} 100%{opacity:1; transform:none}}
 .tok .punct{margin-left:.06em}
 .tok.say{color:#c85a17}
+.tok.who{color:#c85a17; font-weight:800}
 .tok svg{width:clamp(30px,5vh,44px); height:clamp(30px,5vh,44px); flex:none; display:block}
 .story-hint{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
   font-weight:900; font-size:clamp(17px,2.6vh,22px); color:#b9c6bd; letter-spacing:.04em;
@@ -1111,7 +1112,35 @@ body::before{
  </div>
 </section>
 
-<!-- 17 TRUE OR FALSE -->
+<!-- 17 TEXT ANALYSIS (MONKEY) PART 1 — blank white board; each click adds one word/shape of the exact story -->
+<section class="slide story-slide" data-section="Story" data-note="Text analysis, part 1: the board starts blank and white. Click anywhere on the board and the story appears one word or one small drawing at a time, in the exact order of the book: Amy: I love the zoo... Read each word together as it appears and let the children say the word for each drawing. Arrow keys work too: right for the next word, left to take one back. The round arrow at the bottom of the board starts again.">
+ <div class="inner">
+  <div class="story-head">
+   <span class="chip orange">Story · Text Analysis</span>
+   <span class="story-count" data-story-count></span>
+  </div>
+  <div class="story-board" data-story="monkey1" role="button" tabindex="0" aria-label="Story board. Click to show the next word.">
+   <div class="story-hint">Tap the board 👆</div>
+   <div class="story-tools"><span class="story-done">✓</span><button class="story-reset" type="button" aria-label="Start the story again" title="Start again">↺</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18 TEXT ANALYSIS (MONKEY) PART 2 — blank white board; each click adds one word/shape of the exact story -->
+<section class="slide story-slide" data-section="Story" data-note="Text analysis, part 2: the board starts blank and white again. Click anywhere on the board and the rest of the story appears one word or one small drawing at a time, in the exact order of the book: Holly: I can't see. Is the monkey eating the sandwich? Finish together: It likes you!">
+ <div class="inner">
+  <div class="story-head">
+   <span class="chip orange">Story · Text Analysis</span>
+   <span class="story-count" data-story-count></span>
+  </div>
+  <div class="story-board" data-story="monkey2" role="button" tabindex="0" aria-label="Story board. Click to show the next word.">
+   <div class="story-hint">Tap the board 👆</div>
+   <div class="story-tools"><span class="story-done">✓ The end</span><button class="story-reset" type="button" aria-label="Start the story again" title="Start again">↺</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 19 TRUE OR FALSE -->
 <section class="slide" data-section="Story" data-note="Post-task: thumbs up for true, thumbs down for false, then tap to check.">
  <div class="inner">
   <span class="chip orange">Story</span>
@@ -1129,7 +1158,7 @@ body::before{
  </div>
 </section>
 
-<!-- 18 STORY PARTNER + HOMEWORK -->
+<!-- 20 STORY PARTNER + HOMEWORK -->
 <section class="slide" data-section="Story" data-note="Post-task pair work: model one question and answer with a strong student first, then set the pairs going. Homework: shadowing, then write a summary of the story.">
  <div class="inner">
   <span class="chip orange">Story</span>
@@ -1143,7 +1172,7 @@ body::before{
  </div>
 </section>
 
-<!-- 19 GRAMMAR WARM-UP -->
+<!-- 21 GRAMMAR WARM-UP -->
 <section class="slide" data-section="Grammar" data-note="Warm-up, pair work: tap the words in order to build each correct sentence. Students read the finished sentence aloud.">
  <div class="inner">
   <span class="chip sky">Grammar · Warm-up</span>
@@ -1160,7 +1189,7 @@ body::before{
  </div>
 </section>
 
-<!-- 20 MAKE A QUESTION -->
+<!-- 22 MAKE A QUESTION -->
 <section class="slide" data-section="Grammar" data-note="Presentation (Present Continuous yes/no questions): we can change a sentence into a question — say the statement, ask how to make it a question, then reveal. Highlight is/are jumping to the front.">
  <div class="inner">
   <span class="chip sky">Grammar</span>
@@ -1179,7 +1208,7 @@ body::before{
  </div>
 </section>
 
-<!-- 21 RULE -->
+<!-- 23 RULE -->
 <section class="slide" data-section="Grammar" data-note="The rule (statement → question: subject + am/is/are + verb-ing becomes am/is/are + subject + verb-ing + ?): am/is/are moves to the beginning. Drill the intonation — voice goes up at the end of a yes/no question.">
  <div class="inner">
   <span class="chip sky">Grammar · The Rule</span>
@@ -1189,7 +1218,7 @@ body::before{
  </div>
 </section>
 
-<!-- 22 HE SHE IT -->
+<!-- 24 HE SHE IT -->
 <section class="slide" data-section="Grammar" data-note="Use IS with he/she/it. Point at each picture, ask the question, class answers together.">
  <div class="inner">
   <span class="chip sky">Grammar · He, She and It</span>
@@ -1201,7 +1230,7 @@ body::before{
  </div>
 </section>
 
-<!-- 23 YOU WE THEY -->
+<!-- 25 YOU WE THEY -->
 <section class="slide" data-section="Grammar" data-note="Use ARE with you/we/they. Mime listening, winning and swimming with the class.">
  <div class="inner">
   <span class="chip sky">Grammar · You, We and They</span>
@@ -1217,7 +1246,7 @@ body::before{
  </div>
 </section>
 
-<!-- 24 PRACTICE 1 -->
+<!-- 26 PRACTICE 1 -->
 <section class="slide" data-section="Grammar" data-note="Controlled practice: students say the complete question, then tap IS or ARE to check.">
  <div class="inner">
   <span class="chip sky">Grammar · Practice 1</span>
@@ -1233,7 +1262,7 @@ body::before{
  </div>
 </section>
 
-<!-- 25 PRACTICE 2 -->
+<!-- 27 PRACTICE 2 -->
 <section class="slide" data-section="Grammar" data-note="Tap the words in order to make each question. Watch the question mark at the end!">
  <div class="inner">
   <span class="chip sky">Grammar · Practice 2</span>
@@ -1250,7 +1279,7 @@ body::before{
  </div>
 </section>
 
-<!-- 26 ANSWER KEY + HOMEWORK -->
+<!-- 28 ANSWER KEY + HOMEWORK -->
 <section class="slide" data-section="Grammar" data-note="Answer key: check answers together, praise good work, then set the homework.">
  <div class="inner">
   <span class="chip sky">Grammar</span>
@@ -1267,7 +1296,7 @@ body::before{
  </div>
 </section>
 
-<!-- 27 SONG WARM-UP -->
+<!-- 29 SONG WARM-UP -->
 <section class="slide" data-section="Song" data-note="Warm-up: point at each monkey. What is the monkey doing? Students mime the action, then tap to check.">
  <div class="inner">
   <span class="chip pink">Song · Warm-up</span>
@@ -1282,7 +1311,7 @@ body::before{
  </div>
 </section>
 
-<!-- 28 SONG CHANT -->
+<!-- 30 SONG CHANT -->
 <section class="slide" data-section="Song" data-note="Sing and do the actions together. Teacher asks, class answers — then swap! Play the song audio and sing along.">
  <div class="inner">
   <span class="chip pink">Song · Sing and Act!</span>
@@ -1297,7 +1326,7 @@ body::before{
  </div>
 </section>
 
-<!-- 29 PHONICS OR -->
+<!-- 31 PHONICS OR -->
 <section class="slide" data-section="Phonics" data-note="Introduce the sound /ɔːr/ — or. Students repeat, then tap each picture and read the word.">
  <div class="inner">
   <span class="chip" style="background:#5b8def;color:#fff">Phonics · or</span>
@@ -1311,7 +1340,7 @@ body::before{
  </div>
 </section>
 
-<!-- 30 PHONICS OR CHART -->
+<!-- 32 PHONICS OR CHART -->
 <section class="slide" data-section="Phonics" data-note="Read the chart together: horn, storm, born. Point at or in each word as you read.">
  <div class="inner">
   <span class="chip" style="background:#5b8def;color:#fff">Phonics · or Chart</span>
@@ -1327,7 +1356,7 @@ body::before{
  </div>
 </section>
 
-<!-- 31 PHONICS AW -->
+<!-- 33 PHONICS AW -->
 <section class="slide" data-section="Phonics" data-note="Now aw — same sound /ɔː/. Tap each picture, read the word, and mime draw, straw, paw and yawn.">
  <div class="inner">
   <span class="chip" style="background:#5b8def;color:#fff">Phonics · aw</span>
@@ -1341,7 +1370,7 @@ body::before{
  </div>
 </section>
 
-<!-- 32 ODD ONE OUT -->
+<!-- 34 ODD ONE OUT -->
 <section class="slide" data-section="Phonics" data-note="Circle the odd one out: read each row aloud first so students hear or vs aw.">
  <div class="inner">
   <span class="chip" style="background:#5b8def;color:#fff">Phonics · Practice</span>
@@ -1357,7 +1386,7 @@ body::before{
  </div>
 </section>
 
-<!-- 33 COMPLETE OR/AW -->
+<!-- 35 COMPLETE OR/AW -->
 <section class="slide" data-section="Phonics" data-note="Complete the words with or and aw. Students say the whole word before tapping.">
  <div class="inner">
   <span class="chip" style="background:#5b8def;color:#fff">Phonics · Practice</span>
@@ -1373,7 +1402,7 @@ body::before{
  </div>
 </section>
 
-<!-- 34 READING INTRO -->
+<!-- 36 READING INTRO -->
 <section class="slide" data-section="Reading" data-note="Pre-reading: look at the lion. What was the story about? How many animals can you see?">
  <div class="inner">
   <span class="chip" style="background:#e8a13a;color:#fff">Reading</span>
@@ -1390,7 +1419,7 @@ body::before{
  </div>
 </section>
 
-<!-- 35 READING BLOCK WORDS 1 -->
+<!-- 37 READING BLOCK WORDS 1 -->
 <section class="slide" data-section="Reading" data-note="Block words again before reading: mime angry and scared, show free and kind with actions. Tap to reveal each word.">
  <div class="inner">
   <span class="chip" style="background:#e8a13a;color:#fff">Reading · Block Words</span>
@@ -1404,7 +1433,7 @@ body::before{
  </div>
 </section>
 
-<!-- 36 READING BLOCK WORDS 2 -->
+<!-- 38 READING BLOCK WORDS 2 -->
 <section class="slide" data-section="Reading" data-note="More block words: chew, roar, net — mime chewing and roaring. The mouse chews the net: that is the key moment of the story.">
  <div class="inner">
   <span class="chip" style="background:#e8a13a;color:#fff">Reading · Block Words</span>
@@ -1417,7 +1446,7 @@ body::before{
  </div>
 </section>
 
-<!-- 37 READING DETAILED QUESTIONS -->
+<!-- 39 READING DETAILED QUESTIONS -->
 <section class="slide" data-section="Reading" data-note="Detailed questions after reading. Elicit first, tap to check.">
  <div class="inner">
   <span class="chip" style="background:#e8a13a;color:#fff">Reading</span>
@@ -1436,7 +1465,7 @@ body::before{
  </div>
 </section>
 
-<!-- 38 TEXT ANALYSIS PART 1 — blank white board; each click adds one word/shape of the exact story -->
+<!-- 40 TEXT ANALYSIS (LION) PART 1 — blank white board; each click adds one word/shape of the exact story -->
 <section class="slide story-slide" data-section="Reading" data-note="Text analysis, part 1: the board starts blank and white. Click anywhere on the board and the story appears one word or one small drawing at a time, in the exact order of the book: One day, a lion is sleeping... Read each word together as it appears and let the children say the word for each drawing. Arrow keys work too: right for the next word, left to take one back. The round arrow at the bottom of the board starts again.">
  <div class="inner">
   <div class="story-head">
@@ -1450,7 +1479,7 @@ body::before{
  </div>
 </section>
 
-<!-- 39 TEXT ANALYSIS PART 2 — blank white board; each click adds one word/shape of the exact story -->
+<!-- 41 TEXT ANALYSIS (LION) PART 2 — blank white board; each click adds one word/shape of the exact story -->
 <section class="slide story-slide" data-section="Reading" data-note="Text analysis, part 2: the board starts blank and white again. Click anywhere on the board and the rest of the story appears one word or one small drawing at a time, in the exact order of the book: One evening, a net falls over the lion... Finish together: You are little, but you are kind.">
  <div class="inner">
   <div class="story-head">
@@ -1464,7 +1493,7 @@ body::before{
  </div>
 </section>
 
-<!-- 40 READING POST-TASK -->
+<!-- 42 READING POST-TASK -->
 <section class="slide" data-section="Reading" data-note="Post-task pair work: ask your partner and take notes. Then share one answer with the class. Homework: shadowing, then write a summary.">
  <div class="inner">
   <span class="chip" style="background:#e8a13a;color:#fff">Reading</span>
@@ -1478,7 +1507,7 @@ body::before{
  </div>
 </section>
 
-<!-- 41 LISTENING WARM-UP -->
+<!-- 43 LISTENING WARM-UP -->
 <section class="slide" data-section="Listening" data-note="Warm-up: What is the panda doing? What is she doing? What is he doing? Mime sleeping, climbing and falling.">
  <div class="inner">
   <span class="chip" style="background:#0da58c;color:#fff">Listening · Warm-up</span>
@@ -1491,7 +1520,7 @@ body::before{
  </div>
 </section>
 
-<!-- 42 LISTENING PREDICT + PICTURE MIND MAP -->
+<!-- 44 LISTENING PREDICT + PICTURE MIND MAP -->
 <section class="slide" data-section="Listening" data-note="Before listening: predict from the pictures only — no words. What animals are in the story? What is the story about? Then play the audio.">
  <div class="inner">
   <span class="chip" style="background:#0da58c;color:#fff">Listening · Before You Listen</span>
@@ -1508,7 +1537,7 @@ body::before{
  </div>
 </section>
 
-<!-- 43 LISTENING DETAILED QUESTIONS -->
+<!-- 45 LISTENING DETAILED QUESTIONS -->
 <section class="slide" data-section="Listening" data-note="Detailed questions: play the audio again if needed, students answer, then check with a partner.">
  <div class="inner">
   <span class="chip" style="background:#0da58c;color:#fff">Listening</span>
@@ -1521,7 +1550,7 @@ body::before{
  </div>
 </section>
 
-<!-- 44 SPEAKING GAME -->
+<!-- 46 SPEAKING GAME -->
 <section class="slide" data-section="Listening" data-note="Post-task speaking: look at the pictures and answer. No, it isn't. It's climbing. Model the full answer. Homework: shadowing — students send you their voice.">
  <div class="inner">
   <span class="chip" style="background:#0da58c;color:#fff">Listening · Speaking Game</span>
@@ -1535,7 +1564,7 @@ body::before{
  </div>
 </section>
 
-<!-- 45 THANK YOU -->
+<!-- 47 THANK YOU -->
 <section class="slide" data-section="Finish" data-note="Wrap up: ask the class for their favourite animal and one thing they learned today. Thank everyone!">
  <div class="inner">
   <div class="hero">
@@ -2561,7 +2590,25 @@ document.querySelectorAll('[data-order]').forEach(function(box){
     hole:['#5b7268','<ellipse cx="24" cy="26" rx="15" ry="11" fill="#26332f"/><ellipse cx="24" cy="26" rx="19" ry="15" fill="none" stroke-dasharray="4 5" stroke-width="2.6"/>'],
     free:['#3aa7c9','<path d="M8 34c8 2 15-1 19-8l9-3-4 7c1 7-4 13-12 14-5 .8-9-2-12-10z" fill="#bfe6f5"/><path d="M18 30c-2-8 2-15 10-19-1 8-4 14-10 19z" fill="#7ec8e3"/><circle cx="30" cy="27" r="1.8" fill="#173b34" stroke="none"/><path d="M4 18h8M2 26h7" stroke="#a8d8ea" stroke-width="3"/>'],
     thank:['#ef6f9c','<path d="M24 40C13 31 8 25 8 18.5 8 12.6 12 9 16.5 9c3.2 0 6 1.8 7.5 4.4C25.5 10.8 28.3 9 31.5 9 36 9 40 12.6 40 18.5 40 25 35 31 24 40z" fill="#ffc2d6"/><path d="M8 6l1.4 3.4L13 11l-3.6 1.6L8 16l-1.4-3.4L3 11l3.6-1.6zM40 4l1.2 3L44 8.2l-2.8 1.2L40 12.4l-1.2-3L36 8.2l2.8-1.2z" fill="#f7c948" stroke="none"/>'],
-    kind:['#e05252','<circle cx="24" cy="24" r="19" fill="#ffe9ec"/><path d="M24 36c-8-6.4-11.5-10.6-11.5-15.4 0-4.2 2.9-6.8 6.1-6.8 2.3 0 4.3 1.3 5.4 3.2 1.1-1.9 3.1-3.2 5.4-3.2 3.2 0 6.1 2.6 6.1 6.8C35.5 25.4 32 29.6 24 36z" fill="#f28b9b"/><circle cx="20" cy="23" r="1.5" fill="#7a2436" stroke="none"/><circle cx="28" cy="23" r="1.5" fill="#7a2436" stroke="none"/><path d="M20.5 27.5c2.2 1.8 4.8 1.8 7 0" fill="none" stroke="#7a2436" stroke-width="2.2"/>']
+    kind:['#e05252','<circle cx="24" cy="24" r="19" fill="#ffe9ec"/><path d="M24 36c-8-6.4-11.5-10.6-11.5-15.4 0-4.2 2.9-6.8 6.1-6.8 2.3 0 4.3 1.3 5.4 3.2 1.1-1.9 3.1-3.2 5.4-3.2 3.2 0 6.1 2.6 6.1 6.8C35.5 25.4 32 29.6 24 36z" fill="#f28b9b"/><circle cx="20" cy="23" r="1.5" fill="#7a2436" stroke="none"/><circle cx="28" cy="23" r="1.5" fill="#7a2436" stroke="none"/><path d="M20.5 27.5c2.2 1.8 4.8 1.8 7 0" fill="none" stroke="#7a2436" stroke-width="2.2"/>'],
+    love:['#e05252','<path d="M24 41C12 32 7 25.5 7 18.6 7 12.8 11 9 15.8 9c3.4 0 6.4 1.9 8.2 4.7C25.8 10.9 28.8 9 32.2 9 37 9 41 12.8 41 18.6 41 25.5 36 32 24 41z" fill="#f28b9b"/>'],
+    zoo:['#2e9e6b','<path d="M8 42V22a16 13 0 0 1 32 0v20" fill="#dff5e6"/><path d="M16 42V17M24 42V13.5M32 42V17M8 30h32" fill="none" stroke-width="2.8"/><circle cx="24" cy="8" r="3.4" fill="#f7c948" stroke="none"/>'],
+    like:['#3aa7c9','<path d="M14 42V22l9-13c3.4 0 5 2.4 4.4 6L26 21h12c2.8 0 4.4 2.2 3.8 4.8l-2.4 11C38.8 39.4 36.8 42 33.8 42z" fill="#bfe6f5"/><path d="M14 22H7v20h7" fill="#f7c948"/>'],
+    penguin:['#33526b','<ellipse cx="24" cy="25" rx="13" ry="17" fill="#33526b"/><ellipse cx="24" cy="29" rx="8" ry="12" fill="#fff" stroke="none"/><circle cx="19.5" cy="16" r="1.8" fill="#fff" stroke="none"/><circle cx="28.5" cy="16" r="1.8" fill="#fff" stroke="none"/><path d="M21 20h6l-3 3.6z" fill="#f7a83c" stroke="none"/><path d="M12 24c-4 3-5 8-3 12M36 24c4 3 5 8 3 12" fill="none"/><path d="M17 43h6M26 43h6" stroke="#f7a83c" stroke-width="3.4"/>'],
+    see:['#e8a13a','<path d="M5 24c6-10 13-14 19-14s13 4 19 14c-6 9-13 13-19 13S11 33 5 24z" fill="#fff"/><circle cx="24" cy="23.5" r="6.5" fill="#3aa7c9"/><circle cx="24" cy="23.5" r="2.6" fill="#173b34" stroke="none"/>'],
+    watching:['#7a6fd0','<path d="M13 10h9v14a6.5 6.5 0 0 1-13 0zM26 10h9v14a6.5 6.5 0 0 1-13 0z" fill="#e6e2ff"/><path d="M13 10h9M26 10h9" stroke-width="4"/><circle cx="15.5" cy="30" r="4.4" fill="#7ec8e3"/><circle cx="32.5" cy="30" r="4.4" fill="#7ec8e3"/><path d="M22 16h4" stroke-width="3.4"/>'],
+    monkey:['#a9713f','<circle cx="9" cy="22" r="6" fill="#c98d54"/><circle cx="39" cy="22" r="6" fill="#c98d54"/><circle cx="9" cy="22" r="2.8" fill="#f2d3ae" stroke="none"/><circle cx="39" cy="22" r="2.8" fill="#f2d3ae" stroke="none"/><circle cx="24" cy="24" r="15" fill="#c98d54"/><ellipse cx="24" cy="28" rx="10" ry="8.6" fill="#f7e3c2" stroke="none"/><circle cx="19" cy="21" r="1.9" fill="#173b34" stroke="none"/><circle cx="29" cy="21" r="1.9" fill="#173b34" stroke="none"/><path d="M20 30c2.4 2.4 5.6 2.4 8 0" fill="none" stroke="#8a5a2b" stroke-width="2.6"/><path d="M14 13c3-3.4 7-4.6 10-4.6" fill="none" stroke-width="2.6"/>'],
+    wait:['#e05252','<path d="M16 42V20a3 3 0 0 1 6 0V12a3 3 0 0 1 6 0v-1a3 3 0 0 1 6 0v9a3 3 0 0 1 6 0v8c0 8-5 14-12 14z" fill="#ffd9c2"/><path d="M16 30c-3.4-1-6-4-6-7.4 0-2.6 3-3.8 5-2l3 2.8" fill="#ffd9c2"/>'],
+    look:['#3aa7c9','<circle cx="21" cy="21" r="13" fill="#e3f4fb"/><path d="M31 31l11 11" stroke-width="5"/><path d="M12 21c3-4.6 6-6.4 9-6.4s6 1.8 9 6.4c-3 4.2-6 6-9 6s-6-1.8-9-6z" fill="#fff" stroke-width="2.4"/><circle cx="21" cy="21" r="3.2" fill="#17708f" stroke="none"/>'],
+    taking:['#c85a17','<circle cx="24" cy="33" r="8" fill="#f7c948"/><path d="M12 8c2 8 6 13 12 15M24 6v14M36 8c-2 8-6 13-12 15" fill="none" stroke-width="4"/><path d="M8 20l4 3M40 20l-4 3" stroke="#f2b544" stroke-width="3"/>'],
+    sandwich:['#e8a13a','<path d="M6 16h36L24 40z" fill="#ffe6bd"/><path d="M6 16h36" stroke-width="4"/><path d="M13 16c1 4 5 4 6 0 1 4 5 4 6 0 1 4 5 4 6 0 1 4 5 4 6 0" fill="none" stroke="#7bc47f" stroke-width="3"/><path d="M17 27h14" stroke="#e05252" stroke-width="3.4"/>'],
+    eating:['#e05252','<circle cx="20" cy="24" r="15" fill="#ffe29a"/><circle cx="15" cy="19" r="2" fill="#173b34" stroke="none"/><path d="M20 24l14-6a15 15 0 0 1 0 12z" fill="#8a4b2a"/><path d="M38 12l6 4-6 3" fill="#ffe6bd"/>'],
+    book:['#3aa7c9','<path d="M24 13c-4-3.4-10-4.4-16-3v28c6-1.4 12-.4 16 3 4-3.4 10-4.4 16-3V10c-6-1.4-12-.4-16 3z" fill="#e3f4fb"/><path d="M24 13v28" fill="none" stroke-width="2.6"/><path d="M13 17c3-.6 6-.4 8 .8M13 24c3-.6 6-.4 8 .8M27 17.8c2-1.2 5-1.4 8-.8M27 24.8c2-1.2 5-1.4 8-.8" fill="none" stroke-width="2.2"/>'],
+    bag:['#7a6fd0','<path d="M14 18a10 8 0 0 1 20 0" fill="none" stroke-width="4"/><rect x="9" y="18" width="30" height="23" rx="6" fill="#e6e2ff"/><rect x="17" y="27" width="14" height="10" rx="3" fill="#b7aef0"/><path d="M9 26h30" stroke-width="2.4"/>'],
+    come:['#2e9e6b','<circle cx="38" cy="24" r="5" fill="#2e9e6b" stroke="none"/><path d="M6 24h22M19 14l10 10-10 10" fill="none" stroke-width="4.6"/>'],
+    here:['#e05252','<path d="M24 43S10 30.6 10 19a14 14 0 0 1 28 0c0 11.6-14 24-14 24z" fill="#ffc2d6"/><circle cx="24" cy="19" r="5.4" fill="#fff"/>'],
+    giving:['#ef6f9c','<rect x="16" y="8" width="16" height="13" rx="2" fill="#ffc2d6"/><path d="M24 8v13M16 14.5h16" stroke-width="2.6"/><path d="M24 8c-5 0-7-5-3.4-6.4C24 0.4 24 5 24 8c0-3 0-7.6 3.4-6.4C31 3 29 8 24 8z" fill="#f7c948"/><path d="M6 34c6 6 12 8.6 18 8.6S36 40 42 34" fill="none" stroke-width="4.4"/><path d="M14 30c3 3 6.4 4.6 10 4.6s7-1.6 10-4.6" fill="none" stroke-width="3"/>'],
+    things:['#c85a17','<path d="M8 24h32l-3.4 17H11.4z" fill="#f2d3ae"/><path d="M8 24l6-11M40 24l-6-11M14 13h20" fill="none" stroke-width="3"/><circle cx="19" cy="18" r="3.6" fill="#f28b9b" stroke="none"/><rect x="26" y="13" width="7" height="8" rx="1.6" fill="#7ec8e3" stroke="none"/>']
   };
   var STORY = {
     '1':[
@@ -2586,6 +2633,31 @@ document.querySelectorAll('[data-order]').forEach(function(box){
       'The [lion] is [free].',
       '\u201C[Thank:thank] you,\u201D [says] the [lion].',
       '\u201CYou are [little], but you are [kind].\u201D'
+    ],
+    'monkey1':[
+      'Amy: I [love] the [zoo].',
+      'Amy: I [like] the [penguins:penguin].',
+      'Holly: Max, I can\u2019t [see].',
+      'Are you [watching] the [monkeys:monkey]?',
+      'Max: Yes, I am.',
+      'They\u2019re [funny:laugh].',
+      'Holly: Max!',
+      'Max: [Wait:wait]!',
+      'I\u2019m [watching] this [funny:laugh] [monkey].',
+      'Amy: [Look:look]!',
+      'The [monkey] is [taking] your [sandwich].',
+      'Leo: That\u2019s my [sandwich].'
+    ],
+    'monkey2':[
+      'Holly: I can\u2019t [see].',
+      'Is the [monkey] [eating] the [sandwich]?',
+      'Max: No, it isn\u2019t.',
+      'It\u2019s [taking] my [book]!',
+      'Amy: And my [bag]!',
+      'Leo: [Come:come] [here], Holly.',
+      'Amy: [Look:look]!',
+      'The [monkey] is [giving] our [things] to Holly.',
+      'Max: It [likes:like] you!'
     ]
   };
   function iconSvg(name){
@@ -2607,6 +2679,7 @@ document.querySelectorAll('[data-order]').forEach(function(box){
         tok.className = 'tok';
         if (raw.indexOf('\u201C') >= 0) saying = true;
         if (saying) tok.classList.add('say');
+        if (/^(Amy|Holly|Max|Leo):$/.test(raw)) tok.classList.add('who');
         if (m){
           var word = m[2], icon = m[3] || word.toLowerCase();
           tok.setAttribute('role','img');
